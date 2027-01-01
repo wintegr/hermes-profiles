@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create, group, configure and wire the magnus919 Hermes profiles.
 
-Usage: python3 wire_profiles.py [--repo DIR] [--free-first] [--keep-symlinks] [-y]
+Usage: python3 wire-profiles.py [--repo DIR] [--free-first] [--keep-symlinks] [-y]
 Safe to re-run. Needs PyYAML, git and `hermes` on PATH (Linux).
 """
 import argparse, json, os, re, shutil, subprocess, sys
@@ -130,7 +130,7 @@ def main():
     home = Path(os.environ.get("HERMES_HOME", "~/.hermes")).expanduser()
     marker = confirm(args, repo, home)
     if not repo.exists():
-        subprocess.run(["git", "clone", "https://github.com/magnus919/hermes-profiles", str(repo)], check=True)
+        subprocess.run(["git", "clone", "https://github.com/wintegr/hermes-profiles", str(repo)], check=True)
 
     names = {n: g for g, members in GROUPS.items() for n in members.split()}
     found = {p.name for p in (repo / "profiles").iterdir() if p.is_dir()}
